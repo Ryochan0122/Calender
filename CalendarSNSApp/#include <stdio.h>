@@ -1,0 +1,31 @@
+#include <stdio.h>
+#include <unistd.h>
+#include <sys/types.h>
+
+int main(void)
+{
+    int i, j;
+    printf("Program START\n");
+
+    j = fork();
+
+    if (j > 0) {
+        printf("Parent process: PID = %d\n", getpid());
+        printf("j=%d\n", j);
+        printf("Parent 1\n");
+        sleep(5);
+        printf("Parent 2\n");
+        sleep(5);
+        printf("Parent 3\n");
+    }
+
+    if (j == 0) {
+        printf("\t\t\tChild process: PID = %d\n", getpid());
+        printf("\t\t\tj=%d\n", j);
+        printf("\t\t\tChild 1\n");
+        sleep(8);
+        printf("\t\t\tChild 2\n");
+    }
+
+    return 0;
+}
